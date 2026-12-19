@@ -1,5 +1,9 @@
 RewriteEngine On
 
+# SSL証明書（Let's Encrypt）の自動更新の確認用URL。どの転送にもかけず、そのまま配信する。
+# 2026-12-17 に簡素トップモードの302でここが塞がれ、更新できずに証明書が失効した。
+RewriteRule ^\.well-known/ - [L]
+
 # トップページの重複URLを正規URLへ統一する。
 RewriteCond %{THE_REQUEST} \s/+index\.html(?:[?\s]) [NC]
 RewriteRule ^index\.html$ https://minano-sr.com/ [R=301,L,NE]
